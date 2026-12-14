@@ -1,0 +1,112 @@
+/* Jikmis LifeMatch — design tokens & shared components
+   Vintage Modern Luxury. One source of truth for web now and iOS/Android later.
+   Layers: brand primitives → semantic tokens → components (.lm-*) */
+
+:root{
+  color-scheme:light dark;
+
+  /* 1 · Brand primitives (official palette — do not edit) */
+  --heritage:#263D32;   /* Heritage Green */
+  --ivory:#F4EBDD;      /* Antique Ivory */
+  --espresso:#382C25;   /* Espresso Brown */
+  --bronze:#B08D57;     /* Muted Bronze */
+  --taupe:#C6B9A5;      /* Warm Taupe */
+  --sage:#899681;       /* Soft Sage */
+  --cream:#FBF8F1;      /* Soft Cream */
+
+  /* Derived tones — same hues, darkened/lightened only for legible text and tints */
+  --heritage-night:#17221C; --heritage-dusk:#1F2E26;
+  --taupe-ink:#6F6352;  /* secondary text: Warm Taupe darkened to 5.5:1 on cream */
+  --bronze-ink:#7E6236; /* bronze for small text */
+  --sage-ink:#4E5A48;   /* text on sage tints */
+  --clay:#9C5440;       /* muted negative (downsides) */
+
+  /* 2 · Semantic tokens (light, dark) */
+  --bg:light-dark(var(--ivory),var(--heritage-night));
+  --surface:light-dark(var(--cream),var(--heritage-dusk));
+  --surface-2:light-dark(#EFE5D5,#263D32);
+  --card:light-dark(#FFFFFF,#22332A);
+  --heading:light-dark(var(--espresso),var(--ivory));
+  --text:light-dark(#4A3C33,#E6DCCB);
+  --text-2:light-dark(var(--taupe-ink),#B8AB96);
+  --line:light-dark(#E4D9C8,#34483D);
+  --line-strong:light-dark(var(--taupe),#4C6155);
+  --primary:light-dark(var(--heritage),var(--ivory));
+  --on-primary:light-dark(var(--cream),var(--heritage));
+  --primary-tint:light-dark(#E3E8E1,#2B4337);
+  --accent:var(--bronze);
+  --accent-ink:light-dark(var(--bronze-ink),#D7B784);
+  --accent-tint:light-dark(#F1E6D3,#3A3325);
+  --life:light-dark(#E5E9E1,#2E3F34);      /* lifestyle category tint (Soft Sage) */
+  --life-ink:light-dark(var(--sage-ink),#C4CEBC);
+  --neg:light-dark(var(--clay),#DB9A85);
+  --nav-dark:var(--heritage);
+
+  /* Type */
+  --font-display:"Cormorant Garamond","Playfair Display",Georgia,serif;
+  --font-body:"DM Sans",Mukta,system-ui,-apple-system,sans-serif;
+  --fs-display:clamp(44px,6vw,76px);
+  --fs-h1:clamp(34px,4vw,48px);
+  --fs-h2:clamp(26px,2.6vw,32px);
+  --fs-h3:21px;
+  --fs-body:16px; --fs-small:14px; --fs-micro:13px;
+
+  /* Space, shape, depth, motion */
+  --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;--sp-7:48px;--sp-8:64px;--sp-9:96px;
+  --r-sm:6px;--r-md:10px;--r-lg:14px;--r-pill:999px;
+  --shadow-1:0 1px 2px rgb(56 44 37/.05),0 4px 14px rgb(56 44 37/.06);
+  --shadow-2:0 2px 6px rgb(56 44 37/.06),0 14px 36px rgb(56 44 37/.10);
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --dur:.25s;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+
+/* 3 · Base */
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font:var(--fs-body)/1.6 var(--font-body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.lm-display{font-family:var(--font-display);color:var(--heading);font-weight:600;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h4,h5{font-family:var(--font-body);color:var(--heading);margin:0}
+p{margin:0}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+::selection{background:var(--accent-tint)}
+
+/* 4 · Shared components */
+.lm-logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--heading);font-family:var(--font-display);font-size:24px;font-weight:600;letter-spacing:0}
+.lm-logo .mark{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--accent);display:grid;place-items:center;font-family:var(--font-display);font-size:20px;font-style:italic;color:var(--accent-ink)}
+.lm-logo em{font-style:italic;color:var(--accent-ink);font-weight:500}
+
+.lm-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:11px 22px;border-radius:var(--r-md);border:1px solid transparent;font:600 15px/1 var(--font-body);letter-spacing:.01em;text-decoration:none;cursor:pointer;transition:background var(--dur) var(--ease),border-color var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
+.lm-btn--primary{background:var(--primary);color:var(--on-primary)}
+.lm-btn--primary:hover{box-shadow:var(--shadow-1);background:color-mix(in srgb,var(--primary) 90%,var(--espresso))}
+.lm-btn--secondary{background:transparent;color:var(--heading);border-color:var(--line-strong)}
+.lm-btn--secondary:hover{border-color:var(--heading)}
+.lm-btn--ghost{background:none;color:var(--heading);padding-inline:8px}
+.lm-btn--ghost:hover{color:var(--accent-ink)}
+
+.lm-kicker{font-family:var(--font-display);font-style:italic;font-size:20px;color:var(--accent-ink);margin-bottom:var(--sp-2)}
+.lm-rule{width:48px;height:1px;background:var(--accent);border:0;margin:var(--sp-4) 0}
+
+.lm-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-1)}
+
+.lm-chip{display:inline-flex;align-items:center;gap:6px;background:var(--life);color:var(--life-ink);border-radius:var(--r-pill);padding:4px 12px;font-size:var(--fs-small);font-weight:500;white-space:nowrap}
+.lm-badge{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-micro);font-weight:600;white-space:nowrap;padding:2px 9px;border-radius:var(--r-sm);border:1px solid currentColor}
+.lm-badge--verified{color:var(--primary)}
+.lm-badge--estimated{color:var(--accent-ink)}
+.lm-badge--unknown{color:var(--text-2)}
+
+.lm-input{width:100%;min-height:48px;padding:12px 14px;border:1px solid var(--line-strong);border-radius:var(--r-md);background:var(--card);font-size:16px;transition:border-color var(--dur)}
+.lm-input:focus{border-color:var(--primary);outline:none;box-shadow:0 0 0 3px var(--primary-tint)}
+
+.lm-score{--s:80;position:relative;width:64px;height:64px;border-radius:50%;background:conic-gradient(var(--primary) calc(var(--s)*1%),var(--line) 0);display:grid;place-items:center;flex:none}
+.lm-score::before{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--card)}
+.lm-score b{position:relative;font-family:var(--font-display);font-size:24px;font-weight:600;color:var(--heading)}
+.lm-score small{position:relative;font-size:10px}
+
+.lm-photo{position:relative;overflow:hidden;border-radius:var(--r-lg);background:var(--surface-2)}
+.lm-photo svg,.lm-photo img{display:block;width:100%;height:100%;object-fit:cover}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

@@ -1,0 +1,8 @@
+{
+  "name": "Jikmis LifeMatch",
+  "short_name": "LifeMatch",
+  "start_url": "/staff",
+  "display": "standalone",
+  "background_color": "#F4EBDD",
+  "theme_color": "#263D32"
+}
